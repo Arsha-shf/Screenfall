@@ -1,0 +1,12 @@
+name: Bug
+description: Something behaves wrongly
+labels: ["type: bug"]
+body:
+  - type: textarea
+    attributes: {label: Steps to reproduce}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Expected and actual result}
+    validations: {required: true}
+  - type: input
+    attributes: {label: "Seed and Windows scaling (never attach real screenshots)"}

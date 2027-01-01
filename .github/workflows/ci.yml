@@ -1,0 +1,49 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Block images outside allowed folders
+        run: |
+          bad=$(git ls-files | grep -iE '\.(png|jpe?g|bmp|gif|webp|tiff?)$' | grep -vE '^(assets|tests/sample_images|docs/media)/' || true)
+          if [ -n "$bad" ]; then echo "Images not allowed here:"; echo "$bad"; exit 1; fi
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
+          if [ -f pyproject.toml ]; then pip install -e .; fi
+      - name: Test
+        run: |
+          if ls tests/test_*.py >/dev/null 2>&1; then python -m pytest; else echo "No tests yet"; fi
+  ci-ok:
+    if: always()
+    needs: [privacy, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs must pass
+        run: |
+          [ "${{ needs.privacy.result }}" = "success" ] && [ "${{ needs.test.result }}" = "success" ]
