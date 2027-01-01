@@ -39,11 +39,21 @@ jobs:
       - name: Test
         run: |
           if ls tests/test_*.py >/dev/null 2>&1; then python -m pytest; else echo "No tests yet"; fi
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install "$(grep '^ruff==' requirements-dev.txt)"
+      - run: ruff check .
+      - run: ruff format --check .
   ci-ok:
     if: always()
-    needs: [privacy, test]
+    needs: [privacy, test, lint]
     runs-on: ubuntu-latest
     steps:
       - name: All jobs must pass
         run: |
-          [ "${{ needs.privacy.result }}" = "success" ] && [ "${{ needs.test.result }}" = "success" ]
+          [ "${{ needs.privacy.result }}" = "success" ] && [ "${{ needs.test.result }}" = "success" ] && [ "${{ needs.lint.result }}" = "success" ]

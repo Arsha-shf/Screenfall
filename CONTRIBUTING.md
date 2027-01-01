@@ -8,3 +8,5 @@
 6. Close an epic only when its "Done when" line is true.
 
 Only a person can decide that something is fun, looks right or feels fair.
+## Setup on a new clone
+Run `git config core.hooksPath .githooks`, then `python3 -m venv .venv` and `.venv/bin/pip install -r requirements-dev.txt`.
