@@ -1,0 +1,25 @@
+# Virtual environment and Python cache
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Build output
+build/
+dist/
+
+# Saves
+saves/
+
+# Screenshots must never be committed
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+# Only these folders may hold images (no real screenshots in them)
+!assets/**
+!tests/sample_images/**
+!docs/media/**

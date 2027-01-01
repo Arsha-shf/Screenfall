@@ -1,0 +1,60 @@
+# All numbers are starting values to tune. Units: px, seconds.
+
+[window]
+width = 1280   # not in the design: 2x the close view
+height = 720
+fps = 60
+
+[world]
+width = 1920
+height = 1080
+hitbox_width = 16
+hitbox_height = 24
+
+[camera]
+close_width = 640
+close_height = 360
+hero_screen_y = 0.65
+zoom_time = 0.25
+
+[movement]
+run_speed = 120
+jump_height = 48
+time_to_top = 0.35
+gravity = 784
+jump_velocity = 274
+coyote_time = 0.10
+jump_buffer = 0.10
+accel_time = 0.08
+max_fall_speed = 360
+corner_nudge = 4
+time_step_hz = 120
+
+[route]
+floor_count = 6
+floor_spacing = 180
+floor1_y = 1000
+platform_thickness = 16
+step_height = 36
+steps_per_climb = 5
+slot_min_width = 64
+slot_max_width = 192
+gap_count = [2, 3, 4, 2, 4, 3]     # floors 1 to 6
+gap_max = [32, 48, 48, 40, 64, 48]
+
+[tide]
+start_below_floor1 = 200
+base_speed = 8.5
+gap_factor = 0.1
+min_speed = 3
+max_speed = 16
+target_gap = [200, 180, 160, 140, 110, 80]
+excited_gap = 80
+slow_after_deaths = 3
+slow_factor = 0.10
+
+[collapse]
+start_delay = 1.0
+front_speed = 100
+shake_time = 0.5
+death_drop = 90
