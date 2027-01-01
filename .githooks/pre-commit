@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -iE '\.(png|jpe?g|bmp|gif|webp|tiff?)$' | grep -vE '^(assets|tests/sample_images|docs/media)/')
+if [ -n "$bad" ]; then
+  echo "Blocked: images are not allowed here:"; echo "$bad"; exit 1
+fi
+ruff=.venv/bin/ruff
+[ -x "$ruff" ] || ruff=$(command -v ruff) || { echo "Blocked: Ruff is not installed."; exit 1; }
+"$ruff" check . && "$ruff" format --check .

@@ -23,3 +23,4 @@ screenshots/
 !assets/**
 !tests/sample_images/**
 !docs/media/**
+.ruff_cache/
